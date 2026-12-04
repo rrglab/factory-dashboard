@@ -2,6 +2,8 @@
 
 Render a local registry of factories, their declared ownership, dependencies and lifecycle state as a static HTML dashboard. This is a read-only presentation tool, not a live monitoring system or authoritative registry.
 
+**Using an AI agent?** Start with [AGENTS.md](AGENTS.md) for the verification commands, source entry points and limits.
+
 ## Quick start
 
 ```sh
@@ -16,4 +18,4 @@ python render.py examples/registry.json dashboard.html
 
 Open dashboard.html in your browser. Replace the synthetic registry with your own authorized registry JSON. The schema validates structure; rendering does not verify actual work, status or dependencies at runtime. No network, production registry, live PR records or private business information are included.
 
-Python 3.11+. MIT. AI agents: read AGENTS.md.
+Python 3.11+. MIT.
