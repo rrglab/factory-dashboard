@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Factory Registry",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "canonical_registry",
+    "factories",
+    "control_plane"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "canonical_registry": {
+      "type": "string",
+      "pattern": "^[^/]+/[^/]+$"
+    },
+    "factories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "type",
+          "state",
+          "repository",
+          "owns",
+          "inputs",
+          "outputs",
+          "depends_on"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "type": {
+            "enum": [
+              "operational",
+              "capability",
+              "control-capability",
+              "vertical"
+            ]
+          },
+          "state": {
+            "enum": [
+              "planned",
+              "forming",
+              "active",
+              "paused",
+              "retired"
+            ]
+          },
+          "repository": {
+            "type": "string",
+            "pattern": "^[^/]+/[^/]+$"
+          },
+          "owns": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "inputs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "outputs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "depends_on": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "control_plane": {
+      "type": "object",
+      "required": [
+        "factory_os",
+        "execution_governance",
+        "public_contracts"
+      ],
+      "properties": {
+        "factory_os": {
+          "type": "string"
+        },
+        "execution_governance": {
+          "type": "string"
+        },
+        "public_contracts": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

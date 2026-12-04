@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "canonical_registry": "example/registry",
+  "factories": [
+    {
+      "id": "build",
+      "name": "Example build factory",
+      "type": "operational",
+      "state": "active",
+      "repository": "example/build",
+      "owns": [
+        "Build artifacts"
+      ],
+      "inputs": [
+        "Source"
+      ],
+      "outputs": [
+        "Artifact"
+      ],
+      "depends_on": []
+    },
+    {
+      "id": "verify",
+      "name": "Example verification factory",
+      "type": "capability",
+      "state": "planned",
+      "repository": "example/verify",
+      "owns": [
+        "Checks"
+      ],
+      "inputs": [
+        "Artifact"
+      ],
+      "outputs": [
+        "Receipt"
+      ],
+      "depends_on": [
+        "build"
+      ]
+    }
+  ],
+  "control_plane": {
+    "factory_os": "example/runtime",
+    "execution_governance": "external",
+    "public_contracts": "example/contracts"
+  }
+}
