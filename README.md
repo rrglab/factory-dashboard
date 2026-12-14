@@ -18,4 +18,7 @@ python render.py examples/registry.json dashboard.html
 
 Open dashboard.html in your browser. Replace the synthetic registry with your own authorized registry JSON. The schema validates structure; rendering does not verify actual work, status or dependencies at runtime. No network, production registry, live PR records or private business information are included.
 
-Python 3.11+. MIT.
+Python 3.11+. [RSAL 1.0](LICENSE), source-available.
+
+## Licensing (prospective)
+[RSAL 1.0](LICENSE): up to two commercial human users free; from the third a commercial license is required. AI agents do not count. Prior MIT grants remain valid. [Paid subscriptions](https://github.com/rrglab/rrglab/blob/main/COMMERCIAL-SUBSCRIPTION-POLICY.txt).
